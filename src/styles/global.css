@@ -619,6 +619,13 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
   font-size: 0.92rem;
 }
 
+.xp-certs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.85rem;
+}
+
 @media (max-width: 640px) {
   .xp-row {
     grid-template-columns: 1fr;

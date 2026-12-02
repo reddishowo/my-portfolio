@@ -24,6 +24,7 @@ export interface TimelineEntry {
   description: string;
   tags: string[];
   status?: string;
+  certificates?: { label: string; file: string }[];
 }
 
 export const site = {
@@ -160,6 +161,12 @@ export const record: {
       description:
         "Created the SPPDN mobile application to support digital attendance and employee activity-management workflows.",
       tags: ["Flutter", "Internship", "Mobile"],
+      certificates: [
+        {
+          label: "Internship certificate",
+          file: "/pdf/Sertifikat Magang_Farriel.pdf",
+        },
+      ],
     },
   ],
   education: [
@@ -178,6 +185,16 @@ export const record: {
       description:
         "Completed focused study in data warehousing, dimensional modeling, ETL processes, and practical data-science fundamentals.",
       tags: ["Data warehouse", "ETL", "Data science"],
+      certificates: [
+        {
+          label: "MySkill — Data Science",
+          file: "/pdf/Sertifikat MySkill - Data Science.pdf",
+        },
+        {
+          label: "Udemy — Data Warehouse",
+          file: "/pdf/Sertifikat Udemy - The Ultimate Data Warehouse.pdf",
+        },
+      ],
     },
   ],
   research: [
