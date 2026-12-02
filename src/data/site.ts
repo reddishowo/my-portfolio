@@ -63,6 +63,19 @@ export const stackGroups = [
   },
 ];
 
+export const aboutBio = [
+  "I’m a software engineer based in Malang, Indonesia, studying Informatics at Universitas Muhammadiyah Malang. My work sits where product thinking, interface craft, and practical engineering meet.",
+  "Most days you’ll find me building one of three things: web systems that keep operations legible, mobile apps with real jobs to do, or data pipelines that turn messy inputs into something useful. What ties them together is a bias for clarity — products that make complex work feel simple, and code the next person can actually follow.",
+];
+
+export const aboutFacts = [
+  { label: "Based in", value: "Malang, Indonesia" },
+  { label: "Studying", value: "Informatics — UMM" },
+  { label: "Currently", value: "Freelance @ PT. MekTek" },
+  { label: "Focus", value: "Web / Mobile / Data" },
+  { label: "Status", value: "Open for work" },
+];
+
 export const disciplines: Discipline[] = [
   {
     number: "01",
@@ -152,7 +165,6 @@ export const record: {
       description:
         "Building an ongoing CRM website for customer records, service workflows, communication, and operational dashboard needs.",
       tags: ["Next.js", "CRM", "Full-stack"],
-      status: "Current",
     },
     {
       period: "Jun — Aug 2025",

@@ -1,25 +1,30 @@
 ---
-import { disciplines, site } from "../data/site";
+import { aboutBio, aboutFacts } from "../data/site";
 ---
 
 <section class="section" id="about">
   <div class="container">
     <h2>About</h2>
-    <p class="about-bio">
-      I’m a software engineer based in {site.location}, studying Informatics at
-      Universitas Muhammadiyah Malang. My work sits where product thinking,
-      interface craft, and practical engineering meet.
-    </p>
-    <div class="about-disciplines">
-      {
-        disciplines.map((discipline) => (
-          <div class="discipline">
-            <h3>{discipline.title}</h3>
-            <p>{discipline.description}</p>
-            <p class="disc-stack">{discipline.stack.join(" / ")}</p>
-          </div>
-        ))
-      }
+    <div class="about-grid">
+      <div class="about-bio">
+        {aboutBio.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+      <dl class="about-facts">
+        {
+          aboutFacts.map((fact) => (
+            <div class="about-fact">
+              <dt>{fact.label}</dt>
+              <dd class={fact.label === "Status" ? "fact-status" : undefined}>
+                {fact.label === "Status" && <i aria-hidden="true"></i>}
+                {fact.value}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
   </div>
 </section>
+
