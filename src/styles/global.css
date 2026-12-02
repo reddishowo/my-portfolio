@@ -513,63 +513,43 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 }
 
 /* ============================================================
-   Tech stack — flat marquee
+   Tech stack
    ============================================================ */
 
-.marquee {
-  display: flex;
-  overflow: hidden;
-  user-select: none;
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
-}
-
-.marquee__track {
-  display: flex;
-  flex: none;
-  gap: 0.75rem;
-  width: max-content;
-  padding-inline-end: 0.75rem;
+.stack-list {
   margin: 0;
-  padding-block: 0;
+  padding: 0;
   list-style: none;
-  animation: marquee 30s linear infinite;
+  border-top: 1px solid var(--line);
 }
 
-.marquee__track li {
-  flex: none;
-  padding: 0.55rem 1.1rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--surface);
+.stack-row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stack-label {
+  padding-top: 0.1rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.64rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  white-space: nowrap;
+  color: var(--ink-faint);
 }
 
-.marquee:hover .marquee__track,
-.marquee:focus-within .marquee__track {
-  animation-play-state: paused;
+.stack-items {
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
+@media (max-width: 560px) {
+  .stack-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
   }
 }
 
@@ -751,10 +731,6 @@ a.contact-row:hover .c-label {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .marquee {
-    overflow-x: auto;
   }
 
   *,

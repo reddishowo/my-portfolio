@@ -50,19 +50,16 @@ export const site = {
   },
 };
 
-export const techStack = [
-  "TypeScript",
-  "Dart",
-  "Python",
-  "Next.js",
-  "React",
-  "Flutter",
-  "Tailwind CSS",
-  "GetX",
-  "MongoDB",
-  "Firebase",
-  "NLP / Machine Learning",
-  "Git & GitHub",
+export const stackGroups = [
+  { label: "Languages", items: ["TypeScript", "Dart", "Python"] },
+  {
+    label: "Frameworks",
+    items: ["Next.js", "React", "Flutter", "Tailwind CSS", "GetX"],
+  },
+  {
+    label: "Data & tools",
+    items: ["MongoDB", "Firebase", "NLP / Machine Learning", "Git & GitHub"],
+  },
 ];
 
 export const disciplines: Discipline[] = [
@@ -154,6 +151,7 @@ export const record: {
       description:
         "Building an ongoing CRM website for customer records, service workflows, communication, and operational dashboard needs.",
       tags: ["Next.js", "CRM", "Full-stack"],
+      status: "Current",
     },
     {
       period: "Jun — Aug 2025",
