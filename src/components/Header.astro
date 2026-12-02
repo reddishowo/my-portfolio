@@ -74,6 +74,48 @@ const navItems = [
   </div>
 </header>
 
+<button
+  id="menu-open"
+  class="menu-fab"
+  type="button"
+  aria-expanded="false"
+  aria-controls="mobile-menu"
+>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+    <path d="M3 6h18"></path>
+    <path d="M3 12h18"></path>
+    <path d="M3 18h18"></path>
+  </svg>
+  <span>Menu</span>
+</button>
+
+<button
+  id="menu-scrim"
+  class="menu-scrim"
+  type="button"
+  aria-label="Close menu"
+  tabindex="-1"
+></button>
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+  <div class="menu-sheet-head">
+    <p class="menu-sheet-label">Menu</p>
+    <button class="menu-close" type="button" aria-label="Close menu">
+      <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+    </button>
+  </div>
+  {
+    navItems.map((item) => (
+      <a href={item.href}>
+        {item.label}
+      </a>
+    ))
+  }
+</nav>
+
 <script>
   const button = document.getElementById("theme-toggle");
   button?.addEventListener("click", () => {
@@ -89,5 +131,29 @@ const navItems = [
     } catch {
       /* storage unavailable — theme still switches for this visit */
     }
+  });
+
+  // Mobile bottom-sheet menu
+  const menuFab = document.getElementById("menu-open");
+  const menuScrim = document.getElementById("menu-scrim");
+  const mobileMenu = document.getElementById("mobile-menu");
+
+  const closeMenu = () => {
+    document.body.classList.remove("menu-open");
+    menuFab?.setAttribute("aria-expanded", "false");
+  };
+
+  menuFab?.addEventListener("click", () => {
+    const isOpen = document.body.classList.toggle("menu-open");
+    menuFab.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  menuScrim?.addEventListener("click", closeMenu);
+  mobileMenu
+    ?.querySelectorAll("a, .menu-close")
+    .forEach((element) => element.addEventListener("click", closeMenu));
+
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
   });
 </script>
