@@ -17,14 +17,6 @@ export interface FeaturedProject {
   github: string;
 }
 
-export interface ArchiveProject {
-  number: string;
-  title: string;
-  type: string;
-  stack: string;
-  github: string;
-}
-
 export interface TimelineEntry {
   period: string;
   title: string;
@@ -37,8 +29,8 @@ export interface TimelineEntry {
 export const site = {
   name: "Farriel Arrianta",
   role: "Software Engineer",
-  tagline: "Independent software engineer",
   location: "Malang, Indonesia",
+  status: "Open for work",
   description:
     "Farriel Arrianta engineers polished web, mobile, and data-driven products from Indonesia.",
   keywords: [
@@ -56,12 +48,19 @@ export const site = {
     summary:
       "I turn operational ideas into precise web interfaces, capable Flutter apps, and data-driven tools—designed to feel clear from the first interaction.",
   },
-  signals: [
-    { value: "03", label: "disciplines" },
-    { value: "08", label: "shipped builds" },
-    { value: "IDN", label: "Malang based" },
-  ],
 };
+
+export const stackGroups = [
+  { label: "Languages", items: ["TypeScript", "Dart", "Python"] },
+  {
+    label: "Frameworks",
+    items: ["Next.js", "React", "Flutter", "Tailwind CSS", "GetX"],
+  },
+  {
+    label: "Data & tools",
+    items: ["MongoDB", "Firebase", "NLP / Machine Learning", "Git & GitHub"],
+  },
+];
 
 export const disciplines: Discipline[] = [
   {
@@ -124,90 +123,72 @@ export const featuredProjects: FeaturedProject[] = [
     technologies: ["Next.js", "TypeScript", "Tailwind", "Product UI"],
     github: "https://github.com/reddishowo/event-management-web",
   },
-];
-
-export const archiveProjects: ArchiveProject[] = [
   {
     number: "04",
-    title: "Bio Collab",
-    type: "Collaborative learning platform",
-    stack: "Next.js / MongoDB",
-    github: "https://github.com/reddishowo/bio-collab",
-  },
-  {
-    number: "05",
-    title: "Micro Literacy",
-    type: "Interactive learning media",
-    stack: "Next.js / MongoDB",
-    github: "https://github.com/reddishowo/micro-literacy",
-  },
-  {
-    number: "06",
-    title: "Reparin Mobile",
-    type: "Repair booking and live tracking",
-    stack: "Flutter / Maps API",
-    github: "https://github.com/hisyam99/reparin-mobile",
-  },
-  {
-    number: "07",
-    title: "Dressmaker App",
-    type: "Custom dress ordering",
-    stack: "Flutter / Firebase",
-    github: "https://github.com/reddishowo/dressmaker-app",
-  },
-  {
-    number: "08",
     title: "Transformer Topic Modeling",
-    type: "Scientific literature research",
-    stack: "Python / NLP / ML",
+    category: "Scientific literature research",
+    period: "Research / ongoing",
+    description:
+      "A transformer-based topic-modeling pipeline for comparing and understanding bodies of scientific literature—practical NLP applied to real research work.",
+    image: "/images/7.png",
+    imageAlt: "Transformer topic modeling pipeline for scientific literature",
+    technologies: ["Python", "NLP", "Machine Learning"],
     github:
       "https://github.com/reddishowo/Transformer-Based-Topic-Modeling-Pipeline-for-Scientific-Literature",
   },
 ];
 
-export const timeline: TimelineEntry[] = [
-  {
-    period: "Mar 2026 — Now",
-    title: "Freelance Full-Stack Web Developer",
-    place: "PT. MekTek Tanjung Lestari",
-    description:
-      "Building an ongoing CRM website for customer records, service workflows, communication, and operational dashboard needs.",
-    tags: ["Next.js", "CRM", "Full-stack"],
-    status: "Current",
-  },
-  {
-    period: "Jun — Aug 2025",
-    title: "Mobile App Developer Intern",
-    place: "BLBC Balai Laboratorium Bea dan Cukai",
-    description:
-      "Created the SPPDN mobile application to support digital attendance and employee activity-management workflows.",
-    tags: ["Flutter", "Internship", "Mobile"],
-  },
-  {
-    period: "2022 — Now",
-    title: "Bachelor of Informatics",
-    place: "Universitas Muhammadiyah Malang",
-    description:
-      "Studying informatics with a focus on software engineering, web platforms, mobile applications, and data-oriented systems.",
-    tags: ["Informatics", "Software engineering"],
-    status: "Education",
-  },
-  {
-    period: "2024",
-    title: "Data certifications",
-    place: "Udemy · MySkill",
-    description:
-      "Completed focused study in data warehousing, dimensional modeling, ETL processes, and practical data-science fundamentals.",
-    tags: ["Data warehouse", "ETL", "Data science"],
-  },
-  {
-    period: "Research track",
-    title: "Transformer topic modeling",
-    place: "Scientific literature pipelines",
-    description:
-      "Exploring transformer-based topic-modeling workflows for comparing and understanding bodies of scientific literature.",
-    tags: ["Python", "NLP", "Machine learning"],
-    status: "Research",
-  },
-];
+export const record: {
+  experience: TimelineEntry[];
+  education: TimelineEntry[];
+  research: TimelineEntry[];
+} = {
+  experience: [
+    {
+      period: "Mar 2026 — Now",
+      title: "Freelance Full-Stack Web Developer",
+      place: "PT. MekTek Tanjung Lestari",
+      description:
+        "Building an ongoing CRM website for customer records, service workflows, communication, and operational dashboard needs.",
+      tags: ["Next.js", "CRM", "Full-stack"],
+      status: "Current",
+    },
+    {
+      period: "Jun — Aug 2025",
+      title: "Mobile App Developer Intern",
+      place: "BLBC Balai Laboratorium Bea dan Cukai",
+      description:
+        "Created the SPPDN mobile application to support digital attendance and employee activity-management workflows.",
+      tags: ["Flutter", "Internship", "Mobile"],
+    },
+  ],
+  education: [
+    {
+      period: "2022 — 2026",
+      title: "Bachelor of Informatics",
+      place: "Universitas Muhammadiyah Malang",
+      description:
+        "Studying informatics with a focus on software engineering, web platforms, mobile applications, and data-oriented systems.",
+      tags: ["Informatics", "Software engineering"],
+    },
+    {
+      period: "2024",
+      title: "Data certifications",
+      place: "Udemy · MySkill",
+      description:
+        "Completed focused study in data warehousing, dimensional modeling, ETL processes, and practical data-science fundamentals.",
+      tags: ["Data warehouse", "ETL", "Data science"],
+    },
+  ],
+  research: [
+    {
+      period: "2026",
+      title: "Transformer topic modeling",
+      place: "Scientific literature pipelines",
+      description:
+        "Exploring transformer-based topic-modeling workflows for comparing and understanding bodies of scientific literature.",
+      tags: ["Python", "NLP", "Machine learning"],
+    },
+  ],
+};
 

@@ -2,8 +2,9 @@
 import { site } from "../data/site";
 
 const navItems = [
+  { href: "#work", label: "Work" },
   { href: "#about", label: "About" },
-  { href: "#projects", label: "Work" },
+  { href: "#stack", label: "Stack" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];
@@ -11,7 +12,10 @@ const navItems = [
 
 <header class="site-header">
   <div class="container">
-    <a class="brand" href="#top">{site.name}</a>
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">FA</span>
+      <span class="logo-name">{site.name}</span>
+    </a>
     <nav class="site-nav" aria-label="Primary">
       {
         navItems.map((item) => (

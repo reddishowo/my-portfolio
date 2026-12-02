@@ -1,39 +1,37 @@
 ---
-import { timeline } from "../data/site";
+import { record } from "../data/site";
+
+const groups = [
+  { label: "Experience", entries: record.experience },
+  { label: "Education", entries: record.education },
+  { label: "Research", entries: record.research },
+];
 ---
 
 <section class="section" id="experience">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <span class="kicker">Build log / trajectory</span>
-      <h2 class="display">
-        Learning by <em>shipping.</em>
-      </h2>
-      <p class="section-lead">
-        Education, certifications, client work, and research—each entry adds
-        another working layer to the practice.
-      </p>
-    </div>
-
-    <ol class="timeline">
-      {
-        timeline.map((entry) => (
-          <li class="entry">
-            <div class="entry-meta">
-              <span>{entry.period}</span>
-              {entry.status && <strong>{entry.status}</strong>}
-            </div>
-            <h3>{entry.title}</h3>
-            <p class="place">{entry.place}</p>
-            <p class="desc">{entry.description}</p>
-            <ul class="tags">
-              {entry.tags.map((tag) => (
-                <li>{tag}</li>
-              ))}
-            </ul>
-          </li>
-        ))
-      }
-    </ol>
+    <h2>Experience</h2>
+    {
+      groups.map((group) => (
+        <div class="xp-group">
+          <p class="xp-label">{group.label}</p>
+          <ol class="xp-list">
+            {group.entries.map((entry) => (
+              <li class="xp-row">
+                <p class="xp-when">
+                  {entry.period}
+                  {entry.status && ` — ${entry.status}`}
+                </p>
+                <div>
+                  <h3>{entry.title}</h3>
+                  <p class="xp-place">{entry.place}</p>
+                  <p class="xp-desc">{entry.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    }
   </div>
 </section>

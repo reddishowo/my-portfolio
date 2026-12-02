@@ -4,35 +4,22 @@ import { disciplines, site } from "../data/site";
 
 <section class="section" id="about">
   <div class="container">
-    <div class="section-head" data-reveal>
-      <span class="kicker">Profile / capabilities</span>
-      <h2 class="display">
-        One builder, three connected <em>disciplines.</em>
-      </h2>
-      <p class="section-lead">
-        I’m a software engineer based in {site.location}, studying Informatics at
-        Universitas Muhammadiyah Malang. My work sits where product thinking,
-        interface craft, and practical engineering meet.
-      </p>
-    </div>
-
-    <ul class="discipline-list">
+    <h2>About</h2>
+    <p class="about-bio">
+      I’m a software engineer based in {site.location}, studying Informatics at
+      Universitas Muhammadiyah Malang. My work sits where product thinking,
+      interface craft, and practical engineering meet.
+    </p>
+    <div class="about-disciplines">
       {
         disciplines.map((discipline) => (
-          <li class="discipline">
-            <span class="num">{discipline.number}</span>
-            <div>
-              <h3>{discipline.title}</h3>
-              <p>{discipline.description}</p>
-              <ul class="tags">
-                {discipline.stack.map((technology) => (
-                  <li>{technology}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
+          <div class="discipline">
+            <h3>{discipline.title}</h3>
+            <p>{discipline.description}</p>
+            <p class="disc-stack">{discipline.stack.join(" / ")}</p>
+          </div>
         ))
       }
-    </ul>
+    </div>
   </div>
 </section>

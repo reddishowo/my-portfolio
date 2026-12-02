@@ -1,0 +1,39 @@
+---
+import { featuredProjects } from "../data/site";
+---
+
+<section class="section" id="work">
+  <div class="container">
+    <h2>Selected work</h2>
+    <div class="work-grid">
+      {
+        featuredProjects.map((project, index) => (
+          <article class="work-card">
+            <img
+              src={project.image}
+              alt={project.imageAlt}
+              width="1920"
+              height="1080"
+              loading={index === 0 ? "eager" : "lazy"}
+            />
+            <div class="work-card__copy">
+              <p class="card-meta">
+                {project.category} · {project.period}
+              </p>
+              <h3>{project.title}</h3>
+              <p class="card-desc">{project.description}</p>
+              <p class="card-stack">{project.technologies.join(" / ")}</p>
+              <a class="text-link" href={project.github} target="_blank" rel="noreferrer">
+                View code
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 7h10v10" />
+                  <path d="M7 17 17 7" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
