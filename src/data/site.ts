@@ -47,7 +47,6 @@ export const site = {
     github: "https://github.com/reddishowo",
     linkedin: "https://www.linkedin.com/in/farriel-arrianta/",
     email: "farrielarrianta@gmail.com",
-    phone: "08816015821",
   },
   hero: {
     summary:
@@ -83,9 +82,8 @@ export const aboutBio = [
 ];
 
 export const aboutFacts = [
-  { label: "Based in", value: "Jl. Veteran Dalam No. 6, Malang" },
-  { label: "Education", value: "S1 Teknik Informatika — UMM (3.9)" },
-  { label: "Currently", value: "Freelance @ PT. MekTek" },
+  { label: "Based in", value: "Kota Malang, Indonesia" },
+  { label: "Education", value: "S1 Informatika — UMM (3.9)" },
   { label: "Focus", value: "Web / Mobile / Data" },
   { label: "Status", value: "Open for work" },
 ];

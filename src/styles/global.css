@@ -369,10 +369,45 @@ html[data-theme="dark"] .theme-toggle .icon-moon {
 }
 
 @media (max-width: 640px) {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+
+  .site-header .container {
+    flex-wrap: wrap;
+    padding-block: 0.55rem;
+  }
+
+  .logo-name {
+    font-size: 0.85rem;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+  }
+
   .site-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: 1.15rem;
+    padding-bottom: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar {
     display: none;
   }
 
+  .site-nav a {
+    flex: none;
+    white-space: nowrap;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 420px) {
   .logo-name {
     display: none;
   }
