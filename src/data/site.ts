@@ -180,19 +180,30 @@ export const record: {
     },
     {
       period: "2024",
-      title: "Data certifications",
-      place: "Udemy · MySkill",
+      title: "Data Science",
+      place: "MySkill",
       description:
-        "Completed focused study in data warehousing, dimensional modeling, ETL processes, and practical data-science fundamentals.",
-      tags: ["Data warehouse", "ETL", "Data science"],
+        "Completed focused study in practical data-science fundamentals.",
+      tags: ["Data science", "MySkill"],
       certificates: [
         {
-          label: "MySkill — Data Science",
+          label: "Certificate",
           file: "/pdf/Sertifikat MySkill - Data Science.pdf",
         },
+      ],
+    },
+    {
+      period: "2024",
+      title: "The Ultimate Data Warehouse",
+      place: "Udemy",
+      description:
+        "Completed focused study in data warehousing, dimensional modeling, and ETL processes.",
+      tags: ["Data warehouse", "ETL", "Udemy"],
+      certificates: [
         {
-          label: "Udemy — Data Warehouse",
-          file: "/pdf/Sertifikat Udemy - The Ultimate Data Warehouse.pdf",
+          label: "Certificate",
+          file:
+            "/pdf/Sertifikat Udemy - The Ultimate Data Warehouse.pdf",
         },
       ],
     },
