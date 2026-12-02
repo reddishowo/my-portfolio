@@ -1,0 +1,113 @@
+---
+import { site } from "../data/site";
+
+const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL ?? "";
+---
+
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <span class="kicker">Contact / next build</span>
+      <h2 class="display">
+        Have a complex idea?<br />Let’s make it <em>clear.</em>
+      </h2>
+    </div>
+
+    <div class="contact-grid" data-reveal>
+      <div class="contact-copy">
+        <p class="section-lead">
+          Share the product, workflow, or interface you want to improve. A
+          useful first message includes context, constraints, and the result
+          you need.
+        </p>
+        <div class="contact-links">
+          <a class="link-arrow" href={site.links.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+          <a class="link-arrow" href={site.links.github} target="_blank" rel="noreferrer">
+            GitHub
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form" data-email={contactEmail}>
+        <div class="form-row">
+          <label class="field">
+            <span>Name</span>
+            <input name="name" type="text" autocomplete="name" placeholder="Your name" required />
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </label>
+        </div>
+        <label class="field">
+          <span>Project context</span>
+          <textarea
+            name="message"
+            rows="5"
+            placeholder="What are you building, and what needs to become simpler?"
+            required></textarea>
+        </label>
+        <div class="form-footer">
+          <button class="btn" type="submit">
+            <span>Compose message</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m22 2-7 20-4-9-9-4Z" />
+              <path d="M22 2 11 13" />
+            </svg>
+          </button>
+          <p class="form-status" aria-live="polite">
+            Typical response channel: LinkedIn or email draft.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>(".contact-form");
+  const linkedInUrl = "https://www.linkedin.com/in/farriel-arrianta/";
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const status = form.querySelector<HTMLElement>(".form-status");
+    const email = form.dataset.email ?? "";
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "");
+    const senderEmail = String(data.get("email") ?? "");
+    const message = String(data.get("message") ?? "");
+
+    if (!email) {
+      window.open(linkedInUrl, "_blank", "noopener,noreferrer");
+      if (status)
+        status.textContent =
+          "Email is not configured, so LinkedIn was opened instead.";
+      return;
+    }
+
+    const subject = encodeURIComponent(`Portfolio message from ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${senderEmail}\n\n${message}`
+    );
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+    form.reset();
+    if (status) status.textContent = "Draft opened in your email client.";
+  });
+</script>

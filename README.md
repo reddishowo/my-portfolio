@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# my-portfolio
 
-## Getting Started
+Personal portfolio of **Farriel Arrianta** — Software Engineer, Malang, Indonesia.
 
-First, run the development server:
+Built with [Astro](https://astro.build) + Tailwind CSS. Zero framework JavaScript — only the theme toggle, a subtle scroll reveal, and the contact form ship any script at all.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Commands
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command           | Action                                    |
+| :---------------- | :---------------------------------------- |
+| `npm install`     | Install dependencies                       |
+| `npm run dev`     | Start the dev server at `localhost:4321`   |
+| `npm run build`   | Build the production site to `./dist/`     |
+| `npm run preview` | Preview the production build locally       |
+| `npm run check`   | Run Astro + TypeScript diagnostics         |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/data/site.ts` — all content (identity, disciplines, projects, timeline, links). Edit this file to update the site.
+- `src/components/` — one Astro component per section.
+- `src/styles/global.css` — two-theme design tokens (Light + Dark) and all styling.
 
-## Learn More
+## Contact email (optional)
 
-To learn more about Next.js, take a look at the following resources:
+Create a `.env` file with `PUBLIC_CONTACT_EMAIL=you@example.com` to enable the email-draft flow in the contact form. Without it, the form falls back to opening LinkedIn.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Theme
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Exactly two themes — Light and Dark — remembered via `localStorage` under the key `portfolio-theme`. Default on first visit: Light.
