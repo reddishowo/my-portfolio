@@ -1,19 +1,15 @@
 ---
-import { stackGroups } from "../data/site";
+import { techStack } from "../data/site";
 ---
 
 <section class="section" id="stack">
   <div class="container">
     <h2>Tech stack</h2>
-    <ul class="stack-list">
-      {
-        stackGroups.map((group) => (
-          <li class="stack-row">
-            <span class="stack-label">{group.label}</span>
-            <span class="stack-items">{group.items.join(" · ")}</span>
-          </li>
-        ))
-      }
+    <ul class="stack-grid">
+      {techStack.map((item) => (
+        <li>{item}</li>
+      ))}
     </ul>
   </div>
 </section>
+

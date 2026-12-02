@@ -51,16 +51,23 @@ export const site = {
   },
 };
 
-export const stackGroups = [
-  { label: "Languages", items: ["TypeScript", "Dart", "Python"] },
-  {
-    label: "Frameworks",
-    items: ["Next.js", "React", "Flutter", "Tailwind CSS", "GetX"],
-  },
-  {
-    label: "Data & tools",
-    items: ["MongoDB", "Firebase", "NLP / Machine Learning", "Git & GitHub"],
-  },
+export const techStack = [
+  "TypeScript",
+  "JavaScript",
+  "Dart",
+  "Python",
+  "HTML & CSS",
+  "React",
+  "Next.js",
+  "Astro",
+  "Flutter",
+  "GetX",
+  "Tailwind CSS",
+  "MongoDB",
+  "Firebase",
+  "Google Maps API",
+  "NLP / Machine Learning",
+  "Git & GitHub",
 ];
 
 export const aboutBio = [
