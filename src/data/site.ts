@@ -28,26 +28,30 @@ export interface TimelineEntry {
 }
 
 export const site = {
-  name: "Farriel Arrianta",
+  name: "Farriel Arrianta Akbar Pratama",
   role: "Software Engineer",
   location: "Malang, Indonesia",
+  address: "Jl. Veteran Dalam No. 6, Malang",
   status: "Open for work",
   description:
-    "Farriel Arrianta engineers polished web, mobile, and data-driven products from Indonesia.",
+    "Farriel Arrianta Akbar Pratama is a software engineer in Malang, Indonesia building web, mobile, and data-driven products.",
   keywords: [
-    "Farriel Arrianta",
+    "Farriel Arrianta Akbar Pratama",
     "software engineer",
     "web developer",
-    "Flutter developer",
+    "mobile developer",
+    "data analyst",
     "Indonesia",
   ],
   links: {
     github: "https://github.com/reddishowo",
     linkedin: "https://www.linkedin.com/in/farriel-arrianta/",
+    email: "farrielarrianta@gmail.com",
+    phone: "08816015821",
   },
   hero: {
     summary:
-      "I turn operational ideas into precise web interfaces, capable Flutter apps, and data-driven tools—designed to feel clear from the first interaction.",
+      "Software engineer based in Malang, Indonesia, focused on web development, mobile apps, and data-driven technology — building digital solutions that aren’t just functional, but intuitive and able to answer real needs.",
   },
 };
 
@@ -65,19 +69,22 @@ export const techStack = [
   "Tailwind CSS",
   "MongoDB",
   "Firebase",
-  "Google Maps API",
-  "NLP / Machine Learning",
+  "Google Sign-In",
+  "Data Science",
+  "Machine Learning",
+  "Natural Language Processing",
+  "Power BI",
   "Git & GitHub",
 ];
 
 export const aboutBio = [
-  "I’m a software engineer based in Malang, Indonesia, studying Informatics at Universitas Muhammadiyah Malang. My work sits where product thinking, interface craft, and practical engineering meet.",
-  "Most days you’ll find me building one of three things: web systems that keep operations legible, mobile apps with real jobs to do, or data pipelines that turn messy inputs into something useful. What ties them together is a bias for clarity — products that make complex work feel simple, and code the next person can actually follow.",
+  "I’m a software engineer based in Malang, Indonesia, with a focus on web development, mobile apps, and data-driven technology. I enjoy exploring new tech and building digital solutions that aren’t just functional, but intuitive and able to answer real needs.",
+  "I have experience in full-stack web development with Next.js, React, and TypeScript, and in mobile app development with Flutter and Dart. I’m also drawn to data science, machine learning, and natural language processing — from published topic-modeling research to Power BI dashboards.",
 ];
 
 export const aboutFacts = [
-  { label: "Based in", value: "Malang, Indonesia" },
-  { label: "Studying", value: "Informatics — UMM" },
+  { label: "Based in", value: "Jl. Veteran Dalam No. 6, Malang" },
+  { label: "Education", value: "S1 Teknik Informatika — UMM (3.9)" },
   { label: "Currently", value: "Freelance @ PT. MekTek" },
   { label: "Focus", value: "Web / Mobile / Data" },
   { label: "Status", value: "Open for work" },
@@ -122,14 +129,14 @@ export const featuredProjects: FeaturedProject[] = [
   },
   {
     number: "02",
-    title: "SPPDN Mobile",
+    title: "SPPDN & E-BLBC Mobile",
     category: "Mobile workflow",
-    period: "2025 / internship",
+    period: "2026 / internship",
     description:
-      "A digital attendance and employee activity system created for customs and excise staff, bringing field documentation, photos, and activity history into one mobile flow.",
+      "Two Flutter applications for customs and excise staff — the PPNPN activity-reporting app and E-BLBC — covering authentication, attendance, overtime reporting, activity proof, admin data management, and Excel exports.",
     image: "/images/2.png",
-    imageAlt: "SPPDN employee attendance mobile application screens",
-    technologies: ["Flutter", "Dart", "Mobile", "Operations"],
+    imageAlt: "SPPDN and E-BLBC employee activity mobile application screens",
+    technologies: ["Flutter", "Dart", "Google Sign-In", "Power BI"],
     github: "https://github.com/reddishowo/sppdn-beacukai",
   },
   {
@@ -148,7 +155,7 @@ export const featuredProjects: FeaturedProject[] = [
     number: "04",
     title: "Transformer Topic Modeling",
     category: "Scientific literature research",
-    period: "Research / ongoing",
+    period: "Research",
     description:
       "A transformer-based topic-modeling pipeline for comparing and understanding bodies of scientific literature—practical NLP applied to real research work.",
     image: "/images/7.png",
@@ -162,7 +169,7 @@ export const featuredProjects: FeaturedProject[] = [
 export const record: {
   experience: TimelineEntry[];
   education: TimelineEntry[];
-  research: TimelineEntry[];
+  achievements: TimelineEntry[];
 } = {
   experience: [
     {
@@ -174,12 +181,12 @@ export const record: {
       tags: ["Next.js", "CRM", "Full-stack"],
     },
     {
-      period: "Jun — Aug 2025",
-      title: "Mobile App Developer Intern",
-      place: "BLBC Balai Laboratorium Bea dan Cukai",
+      period: "Jul — Aug 2026",
+      title: "Mobile Developer & Data Analyst Intern",
+      place: "Balai Laboratorium Bea dan Cukai Kelas II Surabaya",
       description:
-        "Created the SPPDN mobile application to support digital attendance and employee activity-management workflows.",
-      tags: ["Flutter", "Internship", "Mobile"],
+        "Developed two Flutter applications — the PPNPN activity-reporting app and E-BLBC — supporting digitalization of administration and HR operations: authentication (email + Google Sign-In), attendance, overtime reporting, activity proof, sports-activity logging, and employee achievements. Built admin features for data management and Excel exports, plus a Power BI dashboard visualizing employee demographics (age, sector, region, gender) from Excel data.",
+      tags: ["Flutter", "Dart", "Power BI", "Internship"],
       certificates: [
         {
           label: "Internship certificate",
@@ -191,19 +198,19 @@ export const record: {
   education: [
     {
       period: "2022 — 2026",
-      title: "Bachelor of Informatics",
+      title: "S1 — Teknik Informatika",
       place: "Universitas Muhammadiyah Malang",
       description:
-        "Studying informatics with a focus on software engineering, web platforms, mobile applications, and data-oriented systems.",
+        "Bachelor of Informatics with a focus on software engineering, web platforms, mobile applications, and data-oriented systems — GPA 3.9.",
       tags: ["Informatics", "Software engineering"],
     },
     {
-      period: "2024",
-      title: "Data Science",
-      place: "MySkill",
+      period: "Feb — Apr 2025",
+      title: "Data Science & Data Analysis",
+      place: "MySkill — PT Linimuda Inspirasi Negeri",
       description:
-        "Completed focused study in practical data-science fundamentals.",
-      tags: ["Data science", "MySkill"],
+        "Focused study in data science and practical data analysis fundamentals.",
+      tags: ["Data science", "Data analysis"],
       certificates: [
         {
           label: "Certificate",
@@ -212,12 +219,12 @@ export const record: {
       ],
     },
     {
-      period: "2024",
-      title: "The Ultimate Data Warehouse",
+      period: "Feb — Mar 2025",
+      title: "Data Warehouse — The Ultimate Guide",
       place: "Udemy",
       description:
-        "Completed focused study in data warehousing, dimensional modeling, and ETL processes.",
-      tags: ["Data warehouse", "ETL", "Udemy"],
+        "Focused study in data warehousing, dimensional modeling, and ETL processes.",
+      tags: ["Data warehouse", "ETL"],
       certificates: [
         {
           label: "Certificate",
@@ -227,14 +234,20 @@ export const record: {
       ],
     },
   ],
-  research: [
+  achievements: [
     {
       period: "2026",
-      title: "Transformer topic modeling",
-      place: "Scientific literature pipelines",
+      title: "Scientific publication — SINTA 2",
+      place: "JUITA: Jurnal Informatika, Vol. 14 No. 1, pp. 101–109",
       description:
-        "Exploring transformer-based topic-modeling workflows for comparing and understanding bodies of scientific literature.",
-      tags: ["Python", "NLP", "Machine learning"],
+        "Published “A Comparative Analysis of Transformer-Based Topic Modeling Pipelines for Scientific Literature” — comparing three transformer-based topic-modeling pipelines over 20,972 scientific abstracts with C_v coherence evaluation. The best score (0.7012) was achieved with BERTopic.",
+      tags: ["Python", "BERTopic", "NLP", "Publication"],
+      certificates: [
+        {
+          label: "DOI — 10.30595/juita.v14i1.28346",
+          file: "https://doi.org/10.30595/juita.v14i1.28346",
+        },
+      ],
     },
   ],
 };

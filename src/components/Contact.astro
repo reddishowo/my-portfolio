@@ -1,17 +1,31 @@
 ---
 import { site } from "../data/site";
 
-const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL ?? "";
 const rows = [
-  { label: "GitHub", value: "github.com/reddishowo", href: site.links.github },
-  { label: "LinkedIn", value: "farriel-arrianta", href: site.links.linkedin },
-  contactEmail
-    ? { label: "Email", value: contactEmail, href: `mailto:${contactEmail}` }
-    : {
-        label: "Email",
-        value: "opens LinkedIn — not configured",
-        href: site.links.linkedin,
-      },
+  {
+    label: "GitHub",
+    value: "github.com/reddishowo",
+    href: site.links.github,
+    external: true,
+  },
+  {
+    label: "LinkedIn",
+    value: "farriel-arrianta",
+    href: site.links.linkedin,
+    external: true,
+  },
+  {
+    label: "Email",
+    value: site.links.email,
+    href: `mailto:${site.links.email}`,
+    external: false,
+  },
+  {
+    label: "Phone",
+    value: site.links.phone,
+    href: `tel:+62${site.links.phone.slice(1)}`,
+    external: false,
+  },
 ];
 ---
 
@@ -29,8 +43,8 @@ const rows = [
             <a
               class="contact-row"
               href={row.href}
-              target={row.href.startsWith("mailto:") ? undefined : "_blank"}
-              rel="noreferrer"
+              target={row.external ? "_blank" : undefined}
+              rel={row.external ? "noreferrer" : undefined}
             >
               <span class="c-label">{row.label}</span>
               <span class="c-value">
@@ -46,12 +60,7 @@ const rows = [
       }
     </ul>
     <div class="contact-cta">
-      <a
-        class="btn"
-        href={contactEmail ? `mailto:${contactEmail}` : site.links.linkedin}
-        target={contactEmail ? undefined : "_blank"}
-        rel="noreferrer"
-      >
+      <a class="btn" href={`mailto:${site.links.email}`}>
         Start a conversation
         <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M7 7h10v10"></path>
@@ -61,3 +70,4 @@ const rows = [
     </div>
   </div>
 </section>
+

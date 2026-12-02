@@ -4,7 +4,7 @@ import { record } from "../data/site";
 const groups = [
   { label: "Experience", entries: record.experience },
   { label: "Education", entries: record.education },
-  { label: "Research", entries: record.research },
+  { label: "Achievements", entries: record.achievements },
 ];
 ---
 
@@ -35,7 +35,8 @@ const groups = [
                           target="_blank"
                           rel="noreferrer"
                         >
-                          {certificate.label} (PDF)
+                          {certificate.label}
+                          {certificate.file.startsWith("/") ? " (PDF)" : ""}
                           <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M7 7h10v10" />
                             <path d="M7 17 17 7" />
